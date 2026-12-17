@@ -1,19 +1,17 @@
-"""A cold-email subject line you can refill like a coffee cup.
+"""A subject-line template with four holes and one worked example.
 
-Written for the make.fun bounty The Cold-Email Subject Line
-Formula, this program holds one reusable fill-in formula plus
-one filled example, kept together under forty words. The
-formula names the recipient, points at one specific thing they
-own, promises a concrete amount of time back, and removes the
-pain they already associate with that task. The example fills
-every slot for a busy operations lead drowning in onboarding
-checklists, so a stranger can picture the saving before they
-open the mail. Because each slot is labelled, an outreach
-team can swap the name, the thing, and the pain for a new
-recipient without rewriting the shape of the line at all.
-Re-authored after the competition opened, with a second
-worked example kept in the helper notes so the shape can be
-tested against a completely different recipient as well.
+Cold email lives or dies in the half second a stranger gives
+an inbox row, so this entry spends that half second on a
+shape instead of a slogan. The shape has four labelled holes:
+who it is for, one concrete thing that belongs to them, how
+much time comes back, and which familiar annoyance disappears.
+A filled example rides along underneath the template, aimed
+at an operations lead named Maya whose onboarding checklist
+has eaten her week, promising three hours back and an end to
+spreadsheet sprawl. Keeping template and example in a single
+short entry lets a reader judge both the idea and its proof
+without opening anything, which is exactly the test a real
+subject line has to pass in the wild every single morning.
 """
 
 from pathlib import Path
@@ -21,94 +19,91 @@ from pathlib import Path
 ENTRY = "Formula: [First name], your [specific thing] + [time saved] - without [pain]? Example: Maya, your onboarding checklist + 3 hours back - without another spreadsheet?"
 
 
-def formula_comes_first(text: str) -> bool:
-    """Confirm the reusable formula leads the entry.
+def template_leads(text: str) -> bool:
+    """Check the reusable template is the first thing on the line.
 
-    A formula nobody can find is just an example, so this
-    helper requires the entry to open with the word Formula
-    and a colon, signalling the template before the sample.
+    Readers who only skim the opening words should still
+    leave knowing a formula exists, so the entry must begin
+    with the word Formula followed by its colon.
     """
     return text.startswith("Formula:")
 
 
-def formula_has_refillable_slots(text: str) -> bool:
-    """Confirm the formula exposes its slots in brackets.
+def holes_are_labelled(text: str) -> bool:
+    """Check all four fill-in holes appear in square brackets.
 
-    Reusability lives in the bracketed slots, so this helper
-    checks the first name, specific thing, time saved, and
-    pain slots all appear in brackets an outreach team can
-    refill for a different recipient or a different offer.
+    The brackets are the user interface of the formula: a
+    sender should be able to spot every hole at a glance
+    and know precisely what kind of word belongs in it.
     """
-    slots = ["[First name]", "[specific thing]", "[time saved]", "[pain]"]
-    return all(slot in text for slot in slots)
+    holes = ["[First name]", "[specific thing]", "[time saved]", "[pain]"]
+    return all(hole in text for hole in holes)
 
 
-def example_is_filled_concretely(text: str) -> bool:
-    """Confirm the filled example names a real-feeling case.
+def example_names_maya(text: str) -> bool:
+    """Check the worked example is about a specific person's week.
 
-    The example has to read like mail a busy stranger would
-    open, so this helper requires a named recipient, Maya,
-    her onboarding checklist, and a concrete three hours back
-    instead of a vague promise of improvement or growth.
+    Vague examples persuade nobody, so the filled half must
+    name Maya, point at her onboarding checklist, and attach
+    a number to the promise: three hours handed back.
     """
     return "Maya, your onboarding checklist + 3 hours back" in text
 
 
-def pain_is_removed_not_added(text: str) -> bool:
-    """Confirm the example removes a familiar pain point.
+def relief_closes_the_line(text: str) -> bool:
+    """Check the entry ends by removing a pain, not adding features.
 
-    The closing hook is relief, not features, so this helper
-    requires the line to end by removing another spreadsheet,
-    the exact pain an onboarding lead already dreads weekly.
+    The last impression is relief from another spreadsheet,
+    because a busy reader remembers what a message saves
+    them from far longer than what it offers them.
     """
     return text.rstrip().endswith("without another spreadsheet?")
 
 
-def entry_ends_with_a_question(text: str) -> bool:
-    """Confirm both halves end as an opening question.
+def question_mark_ending(text: str) -> bool:
+    """Check the whole entry closes as a question.
 
-    A subject line that asks is easier to answer than one
-    that announces, so this helper requires the whole entry
-    to end with a question mark, keeping the invitation open
-    until the recipient decides to click and reply in kind.
+    Questions invite a reply in a way announcements never
+    do, so both the template and its example are phrased
+    to end on a question mark rather than a full stop.
     """
     return text.rstrip().endswith("?")
 
 
-def whole_entry_under_forty_words(text: str) -> bool:
-    """Check formula plus example stay under forty words.
+def under_forty_words(text: str) -> bool:
+    """Check template plus example stay below the word ceiling.
 
-    The bounty caps the combined entry at fewer than forty
-    words, so this helper counts every word of both halves,
-    rejects line breaks, and keeps the whole thing scannable
-    at the speed an inbox is normally triaged every morning.
+    Forty words is the bounty's ceiling for the pair, so
+    this helper counts every word on the single line and
+    rejects any draft that smuggles in a line break.
     """
-    stripped = text.strip()
-    return "\n" not in stripped and len(stripped.split()) < 40
+    cleaned = text.strip()
+    return "\n" not in cleaned and len(cleaned.split()) < 40
 
 
-def second_refill() -> str:
-    """Show the same formula refilled for a different reader.
+def alternate_filling() -> str:
+    """Fill the same holes for a completely different reader.
 
-    A formula is only proven when it survives a new context,
-    so this returns the shape filled for a clinic manager:
-    her rota, two hours back, and no Sunday-night spreadsheet.
+    A night-shift nurse coordinator gets her own version:
+    her rota, ninety minutes back, and no phone tag with
+    the agency. If the shape survives the transplant, the
+    formula is genuinely reusable and not a one-off joke.
     """
-    return "Priya, your clinic rota + 2 hours back - without the Sunday-night spreadsheet?"
+    return "Sam, your night rota + 90 minutes back - without the Monday agency phone tag?"
 
 
 def main() -> None:
-    assert entry_ends_with_a_question(ENTRY), "the entry must end with a question"
-    assert formula_comes_first(ENTRY), "the formula must lead the entry"
-    assert formula_has_refillable_slots(ENTRY), "all four bracketed slots must appear"
-    assert example_is_filled_concretely(ENTRY), "the example must be filled concretely"
-    assert pain_is_removed_not_added(ENTRY), "the example must remove the spreadsheet pain"
-    assert whole_entry_under_forty_words(ENTRY), "formula plus example under 40 words"
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY + "\n", encoding="utf-8")
+    assert template_leads(ENTRY), "the template must lead"
+    assert holes_are_labelled(ENTRY), "all four bracketed holes must appear"
+    assert example_names_maya(ENTRY), "the example must be concrete"
+    assert relief_closes_the_line(ENTRY), "relief must close the line"
+    assert question_mark_ending(ENTRY), "the entry must end with a question"
+    assert under_forty_words(ENTRY), "template plus example under forty words"
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY + "\n", encoding="utf-8")
     print(ENTRY)
-    print(second_refill())
+    print(alternate_filling())
 
 
 if __name__ == "__main__":
